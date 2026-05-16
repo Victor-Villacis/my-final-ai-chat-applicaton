@@ -7,15 +7,16 @@
    green and purple". */
 
 :root {
-  --bg:           #0a0a0a;   /* page background */
-  --surface:      #161616;   /* AI bubble + input box */
-  --border:       #2a2a2a;   /* subtle dividers */
-  --text:         #ededed;   /* main text */
-  --text-muted:   #8a8a8a;   /* subtitles, hints */
-  --accent:       #3b82f6;   /* user bubble + send button */
-  --accent-hover: #2563eb;
-  --user-bubble:  var(--accent);
-  --ai-bubble:    var(--surface);
+  --bg:           #010a00;   /* page background */
+  --surface:      rgba(0, 16, 0, 0.85);   /* AI bubble + input box */
+  --border:       rgba(0, 255, 65, 0.25);   /* subtle dividers */
+  --text:         #b8ff7f;   /* main text */
+  --text-muted:   #71b75c;   /* subtitles, hints */
+  --accent:       #00ff41;   /* user bubble + send button */
+  --accent-hover: #76ff8f;
+  --user-bubble:  rgba(0, 255, 65, 0.18);
+  --ai-bubble:    rgba(0, 20, 0, 0.95);
+  --matrix-glow:  rgba(0, 255, 65, 0.18);
 
   --radius:       12px;
   --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -36,11 +37,32 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: var(--bg);
+  background: radial-gradient(circle at top, rgba(0,255,65,0.08), transparent 20%),
+              linear-gradient(180deg, #062000 0%, #010300 55%, #000000 100%);
   color: var(--text);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(0deg, rgba(0,255,65,.08) 1px, transparent 1px);
+  background-size: 100% 28px;
+  opacity: 0.35;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 20% 15%, rgba(0,255,65,0.08), transparent 18%),
+                    radial-gradient(circle at 85% 80%, rgba(0,255,65,0.06), transparent 14%);
 }
 
 body {
@@ -54,19 +76,24 @@ body {
   max-width: var(--max-width);
   padding: 32px 24px 16px;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .app-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  color: #a6ff96;
+  text-shadow: 0 0 18px rgba(0, 255, 65, 0.35), 0 0 30px rgba(0, 255, 65, 0.15);
 }
 
 .app-subtitle {
   margin: 4px 0 0;
-  color: var(--text-muted);
+  color: var(--accent);
   font-size: 14px;
+  text-shadow: 0 0 12px rgba(0,255,65,0.15);
 }
 
 .chat {
@@ -77,6 +104,8 @@ body {
   flex-direction: column;
   padding: 0 24px 24px;
   min-height: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .chat-messages {
@@ -111,15 +140,17 @@ body {
 }
 
 .message-user .message-bubble {
-  background: var(--user-bubble);
+  background: linear-gradient(135deg, rgba(0,255,65,0.14), rgba(0,100,0,0.18));
   color: white;
   border-bottom-right-radius: 4px;
+  box-shadow: 0 0 30px rgba(0,255,65,0.08);
 }
 
 .message-ai .message-bubble {
   background: var(--ai-bubble);
   border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
+  box-shadow: inset 0 0 20px rgba(0,255,65,0.08);
 }
 
 .message-ai.is-streaming .message-bubble::after {
